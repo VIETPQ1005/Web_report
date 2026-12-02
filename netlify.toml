@@ -1,9 +1,9 @@
 [build]
-  publish = "public"
+  publish = "Web_report/public"
   command = ""
 
 [functions]
-  directory = "netlify/functions"
+  directory = "Web_report/netlify/functions"
   node_bundler = "esbuild"
 
 [[headers]]

@@ -38,7 +38,8 @@ TAG_T = f"{{{NS_URI}}}t"
 TAG_SI = f"{{{NS_URI}}}si"
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-DATA_DIR = BASE_DIR / "data"
+WORKSPACE_ROOT = BASE_DIR.parent
+DATA_DIR = (WORKSPACE_ROOT / "data") if (WORKSPACE_ROOT / "data").exists() else (BASE_DIR / "data")
 OUT_DIR = BASE_DIR / "public" / "data"
 OUT_MAIN = OUT_DIR / "report_data.json"
 OUT_MASTER = OUT_DIR / "lookup_master.json"

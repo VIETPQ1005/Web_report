@@ -1,0 +1,10 @@
+{
+  "name": "cyberpulse-sales-report",
+  "version": "2.2.0",
+  "private": true,
+  "description": "PHONG VŨ // ACCY BI Command Dashboard with live update_data.xlsx upload via Netlify Blobs",
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0",
+    "@netlify/functions": "^3.1.0"
+  }
+}

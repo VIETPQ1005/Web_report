@@ -1,18 +1,23 @@
 <!DOCTYPE html>
 <html lang="vi">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CYBERPULSE // Sales & Qty Command Dashboard</title>
-  <meta name="description" content="Báo cáo Sales và Sales QTY theo Report Date (Month), Sales Site Code và Region Name — Giao diện Command Dashboard tối giản hiện đại." />
+  <meta name="description"
+    content="Báo cáo Sales và Sales QTY theo Report Date (Month), Sales Site Code và Region Name — Giao diện Command Dashboard tối giản hiện đại." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=20261128a" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css?v=20261201b" />
   <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
-  <script src="./app.js?v=20261128a" defer></script>
+  <script src="./app.js?v=20261201b" defer></script>
 </head>
+
 <body>
   <div class="app-shell" id="appShell">
     <!-- 1. FAR-LEFT ELECTRIC BLUE NAVIGATION RAIL (MATCHING REFERENCE) -->
@@ -21,13 +26,13 @@
         <div class="pv-rail-emblem">
           <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <!-- Top-Left: Diamond (Rotated Square) -->
-            <polygon points="10.5,2.2 18.8,10.5 10.5,18.8 2.2,10.5" fill="#3EE0FF"/>
+            <polygon points="10.5,2.2 18.8,10.5 10.5,18.8 2.2,10.5" fill="#3EE0FF" />
             <!-- Top-Right: Circle -->
-            <circle cx="26.5" cy="10.5" r="6.3" fill="#3EE0FF"/>
+            <circle cx="26.5" cy="10.5" r="6.3" fill="#3EE0FF" />
             <!-- Bottom-Left: Circle -->
-            <circle cx="10.5" cy="26.5" r="6.3" fill="#3EE0FF"/>
+            <circle cx="10.5" cy="26.5" r="6.3" fill="#3EE0FF" />
             <!-- Bottom-Right: Square -->
-            <rect x="20.2" y="20.2" width="12.6" height="12.6" rx="0.8" fill="#3EE0FF"/>
+            <rect x="20.2" y="20.2" width="12.6" height="12.6" rx="0.8" fill="#3EE0FF" />
           </svg>
         </div>
         <div class="pv-rail-word">
@@ -38,61 +43,96 @@
 
       <nav class="rail-menu" id="railMenu">
         <button class="rail-item active" data-view="dashboard" title="Tổng quan Dashboard Sales">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="3" y="3" width="7" height="7" rx="1" />
+            <rect x="14" y="3" width="7" height="7" rx="1" />
+            <rect x="3" y="14" width="7" height="7" rx="1" />
+            <rect x="14" y="14" width="7" height="7" rx="1" />
+          </svg>
           <span>Dashboard</span>
         </button>
         <button class="rail-item" data-view="inventory" title="Báo cáo Tổng quan Tồn Kho, Bad Stock & Tuổi tồn">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L3 7l9 5 9-5-9-5z"/><path d="M3 12l9 5 9-5"/><path d="M3 17l9 5 9-5"/></svg>
-          <span>Tồn Kho<br/>Inventory</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 2L3 7l9 5 9-5-9-5z" />
+            <path d="M3 12l9 5 9-5" />
+            <path d="M3 17l9 5 9-5" />
+          </svg>
+          <span>Tồn Kho<br />Inventory</span>
         </button>
-        <button class="rail-item" data-view="badstock" title="Báo cáo chuyên sâu SKU & Serial Tồn Xấu / Tồn Rất Xấu (Pivot theo Site & Serial)">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-          <span>Bad<br/>Stock</span>
+        <button class="rail-item" data-view="badstock"
+          title="Báo cáo chuyên sâu SKU & Serial Tồn Xấu / Tồn Rất Xấu (Pivot theo Site & Serial)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+            <line x1="12" y1="9" x2="12" y2="13" />
+            <line x1="12" y1="17" x2="12.01" y2="17" />
+          </svg>
+          <span>Bad<br />Stock</span>
         </button>
         <button class="rail-item" data-view="lookup" title="Công cụ Tra cứu 360° theo mã SKU hoặc số Serial">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.35-4.35"/></svg>
-          <span>Tra cứu<br/>SKU/SN</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20l-4.35-4.35" />
+          </svg>
+          <span>Tra cứu<br />SKU/SN</span>
         </button>
         <button class="rail-item" data-view="monthly" title="Báo cáo Sales & Qty theo Report Date">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v18h18"/><rect x="7" y="10" width="3" height="7"/><rect x="12" y="6" width="3" height="11"/><rect x="17" y="12" width="3" height="5"/></svg>
-          <span>Monthly<br/>Report</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M3 3v18h18" />
+            <rect x="7" y="10" width="3" height="7" />
+            <rect x="12" y="6" width="3" height="11" />
+            <rect x="17" y="12" width="3" height="5" />
+          </svg>
+          <span>Monthly<br />Report</span>
         </button>
         <button class="rail-item" data-view="site" title="Phân tích Site Report">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9l9-6 9 6v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9z"/><path d="M9 21V12h6v9"/></svg>
-          <span>Site<br/>Report</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M3 9l9-6 9 6v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9z" />
+            <path d="M9 21V12h6v9" />
+          </svg>
+          <span>Site<br />Report</span>
         </button>
         <button class="rail-item" data-view="region" title="Báo cáo theo Region Name">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6.5 3.5"/></svg>
-          <span>Region<br/>Report</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 3v9l6.5 3.5" />
+          </svg>
+          <span>Region<br />Report</span>
         </button>
         <button class="rail-item" data-view="channel" title="Phân tích Brand &amp; Segment giá">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M10.8 7.2L6.2 15.8M13.2 7.2l4.6 8.6M7.5 18h9"/></svg>
-          <span>Brand &amp;<br/>Segment</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="5" r="2.5" />
+            <circle cx="5" cy="18" r="2.5" />
+            <circle cx="19" cy="18" r="2.5" />
+            <path d="M10.8 7.2L6.2 15.8M13.2 7.2l4.6 8.6M7.5 18h9" />
+          </svg>
+          <span>Brand &amp;<br />Segment</span>
         </button>
         <button class="rail-item" data-view="ledger" title="Bảng dữ liệu chi tiết & Export CSV">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg>
-          <span>Data<br/>Ledger</span>
-        </button>
-        <button class="rail-item rail-item-featured" data-view="pricecompare" title="So Sánh Giá bán Phong Vũ với nhiều Website đối thủ (Thế Giới Di Động, CellphoneS, FPT Shop...)">
-          <span class="rail-featured-dot" aria-hidden="true"></span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M3 14l2-7 2 7a2 2 0 0 1-4 0z"/><path d="M17 14l2-7 2 7a2 2 0 0 1-4 0z"/><path d="M8 21h8"/></svg>
-          <span>So Sánh<br/>Giá</span>
-        </button>
-        <button class="rail-item rail-item-pkkn" data-view="pkknspecs" title="Bảng Thông Số Kỹ Thuật &amp; Đánh Giá Sản Phẩm Mới NCC Chào Hàng — Subcat NH11-01-04 Phụ kiện kết nối (Có tồn kho)">
-          <span class="rail-pkkn-dot" aria-hidden="true"></span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 2v5"/><path d="M9 4h6"/><rect x="7" y="7" width="10" height="6" rx="2"/><path d="M10 13v4a2 2 0 0 0 4 0v-4"/><path d="M12 19v3"/></svg>
-          <span>Thông Số<br/>PK Kết Nối</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="3" y="4" width="18" height="16" rx="2" />
+            <path d="M3 10h18M9 4v16" />
+          </svg>
+          <span>Data<br />Ledger</span>
         </button>
       </nav>
 
       <div class="rail-bottom">
-        <button class="rail-item rail-update-btn" id="updateDataRailBtn" title="Tự động đồng bộ dữ liệu mới từ thư mục gốc D:\Project_AI\Website\data lên Web">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
-          <span>Update<br/>Data</span>
+        <button class="rail-item rail-update-btn" id="updateDataRailBtn"
+          title="Tự động đồng bộ dữ liệu mới từ thư mục gốc D:\Project_AI\Website\data lên Web">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+            <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+            <path d="M3 3v5h5" />
+            <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+            <path d="M16 16h5v5" />
+          </svg>
+          <span>Update<br />Data</span>
         </button>
         <button class="rail-item" id="exportCsvRailBtn" title="Xuất dữ liệu đang lọc ra file CSV">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
-          <span>Export<br/>CSV</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 3v12m0 0l-4-4m4 4l4-4" />
+            <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+          </svg>
+          <span>Export<br />CSV</span>
         </button>
       </div>
     </aside>
@@ -105,7 +145,8 @@
           <span class="sidebar-mobile-quick-val mono" id="sidebarMobileQuickVal"></span>
         </div>
         <div class="sidebar-top-actions">
-          <button type="button" class="btn-mobile-kpi-toggle" id="mobileKpiToggleBtn" aria-expanded="false" title="Mở rộng hoặc thu gọn bảng chỉ số KPI tổng quan trên Mobile">
+          <button type="button" class="btn-mobile-kpi-toggle" id="mobileKpiToggleBtn" aria-expanded="false"
+            title="Mở rộng hoặc thu gọn bảng chỉ số KPI tổng quan trên Mobile">
             <span id="mobileKpiToggleLabel">📊 Xem KPI</span>
             <span class="mobile-kpi-caret">▼</span>
           </button>
@@ -114,99 +155,103 @@
       </div>
 
       <div class="kpi-sidebar-body" id="kpiSidebarBody">
-      <!-- GAUGE 1: CIRCULAR TICK RING -->
-      <div class="sidebar-block">
-        <div class="block-label">
-          <span id="sbGauge1Label">Gross Margin &amp; Revenue</span>
-          <span class="mini-tag" id="sidebarSalesShareTag">100% tổng</span>
-        </div>
-        <div class="gauge-wrap">
-          <div id="gaugeRing" class="gauge-ring-box"></div>
-          <div class="gauge-center-overlay">
-            <div class="gauge-big-num mono" id="gaugeGmValue">--%</div>
-            <div class="delta-pill positive mono" id="gaugeGpPill">GP --</div>
+        <!-- GAUGE 1: CIRCULAR TICK RING -->
+        <div class="sidebar-block">
+          <div class="block-label">
+            <span id="sbGauge1Label">Gross Margin &amp; Revenue</span>
+            <span class="mini-tag" id="sidebarSalesShareTag">100% tổng</span>
+          </div>
+          <div class="gauge-wrap">
+            <div id="gaugeRing" class="gauge-ring-box"></div>
+            <div class="gauge-center-overlay">
+              <div class="gauge-big-num mono" id="gaugeGmValue">--%</div>
+              <div class="delta-pill positive mono" id="gaugeGpPill">GP --</div>
+            </div>
+          </div>
+
+          <div class="bar-stat">
+            <div class="bar-stat-head">
+              <span class="muted" id="sbBar1Label">Total Sales</span>
+              <strong class="mono" id="statSalesVal">--</strong>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill emerald" id="barSalesFill" style="width:100%"></div>
+            </div>
+          </div>
+
+          <div class="bar-stat">
+            <div class="bar-stat-head">
+              <span class="muted" id="sbBar2Label">COGS (Giá vốn)</span>
+              <strong class="mono" id="statCogsVal">--</strong>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill crimson" id="barCogsFill" style="width:72%"></div>
+            </div>
           </div>
         </div>
 
-        <div class="bar-stat">
-          <div class="bar-stat-head">
-            <span class="muted" id="sbBar1Label">Total Sales</span>
-            <strong class="mono" id="statSalesVal">--</strong>
+        <!-- GAUGE 2: SEMI-CIRCLE RATE ARC -->
+        <div class="sidebar-block">
+          <div class="block-label">
+            <span id="sbGauge2Label">Net Export Rate</span>
+            <span class="muted mono" id="statQtyHeader">-- QTY</span>
           </div>
-          <div class="bar-track"><div class="bar-fill emerald" id="barSalesFill" style="width:100%"></div></div>
-        </div>
-
-        <div class="bar-stat">
-          <div class="bar-stat-head">
-            <span class="muted" id="sbBar2Label">COGS (Giá vốn)</span>
-            <strong class="mono" id="statCogsVal">--</strong>
-          </div>
-          <div class="bar-track"><div class="bar-fill crimson" id="barCogsFill" style="width:72%"></div></div>
-        </div>
-      </div>
-
-      <!-- GAUGE 2: SEMI-CIRCLE RATE ARC -->
-      <div class="sidebar-block">
-        <div class="block-label">
-          <span id="sbGauge2Label">Net Export Rate</span>
-          <span class="muted mono" id="statQtyHeader">-- QTY</span>
-        </div>
-        <div class="semi-gauge-wrap">
-          <div id="gaugeSemi" class="gauge-semi-box"></div>
-          <div class="semi-center-overlay">
-            <div class="semi-big-num mono" id="gaugeFulfillVal">--%</div>
-            <div class="delta-pill positive mono" id="gaugeQtyPill">-- units</div>
+          <div class="semi-gauge-wrap">
+            <div id="gaugeSemi" class="gauge-semi-box"></div>
+            <div class="semi-center-overlay">
+              <div class="semi-big-num mono" id="gaugeFulfillVal">--%</div>
+              <div class="delta-pill positive mono" id="gaugeQtyPill">-- units</div>
+            </div>
           </div>
         </div>
-      </div>
 
-      <!-- 2x2 METRIC LIST -->
-      <div class="sidebar-block metric-grid-2">
-        <div class="metric-item">
-          <div class="metric-name" id="mLbl1">TB Sales / Tháng</div>
-          <div class="metric-val mono" id="mAvgMonthSales">--</div>
-          <div class="metric-delta pos mono" id="mAvgMonthSalesSub">11 tháng</div>
+        <!-- 2x2 METRIC LIST -->
+        <div class="sidebar-block metric-grid-2">
+          <div class="metric-item">
+            <div class="metric-name" id="mLbl1">TB Sales / Tháng</div>
+            <div class="metric-val mono" id="mAvgMonthSales">--</div>
+            <div class="metric-delta pos mono" id="mAvgMonthSalesSub">11 tháng</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-name" id="mLbl2">TB Qty / Tháng</div>
+            <div class="metric-val mono" id="mAvgMonthQty">--</div>
+            <div class="metric-delta pos mono" id="mAvgMonthQtySub">sp / tháng</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-name" id="mLbl3">Giá bán TB (ASP)</div>
+            <div class="metric-val mono" id="mAsp">--</div>
+            <div class="metric-delta neutral mono" id="mAspSub">VND / unit</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-name" id="mLbl4">Tổng Lợi nhuận</div>
+            <div class="metric-val mono" id="mTotalGp">--</div>
+            <div class="metric-delta pos mono" id="mTotalGpPct">GM --%</div>
+          </div>
         </div>
-        <div class="metric-item">
-          <div class="metric-name" id="mLbl2">TB Qty / Tháng</div>
-          <div class="metric-val mono" id="mAvgMonthQty">--</div>
-          <div class="metric-delta pos mono" id="mAvgMonthQtySub">sp / tháng</div>
-        </div>
-        <div class="metric-item">
-          <div class="metric-name" id="mLbl3">Giá bán TB (ASP)</div>
-          <div class="metric-val mono" id="mAsp">--</div>
-          <div class="metric-delta neutral mono" id="mAspSub">VND / unit</div>
-        </div>
-        <div class="metric-item">
-          <div class="metric-name" id="mLbl4">Tổng Lợi nhuận</div>
-          <div class="metric-val mono" id="mTotalGp">--</div>
-          <div class="metric-delta pos mono" id="mTotalGpPct">GM --%</div>
-        </div>
-      </div>
 
-      <!-- 2x2 INSET DARK CARDS -->
-      <div class="inset-grid-2">
-        <div class="inset-card">
-          <div class="metric-name" id="iLbl1">Tăng trưởng YoY</div>
-          <div class="inset-val mono" id="mActiveSites">--</div>
-          <div class="metric-delta pos mono" id="mActiveSitesSub">vs cùng kỳ năm trước</div>
+        <!-- 2x2 INSET DARK CARDS -->
+        <div class="inset-grid-2">
+          <div class="inset-card">
+            <div class="metric-name" id="iLbl1">Tăng trưởng YoY</div>
+            <div class="inset-val mono" id="mActiveSites">--</div>
+            <div class="metric-delta pos mono" id="mActiveSitesSub">vs cùng kỳ năm trước</div>
+          </div>
+          <div class="inset-card">
+            <div class="metric-name" id="iLbl2">Tăng trưởng MoM</div>
+            <div class="inset-val mono" id="mActiveRegions">--</div>
+            <div class="metric-delta pos mono" id="mActiveRegionsSub">vs cùng kỳ tháng trước</div>
+          </div>
+          <div class="inset-card">
+            <div class="metric-name" id="iLbl3">DS Ngày gần nhất</div>
+            <div class="inset-val mono" id="mExportRows">--</div>
+            <div class="metric-delta pos mono" id="mExportPct">ngày gần nhất</div>
+          </div>
+          <div class="inset-card">
+            <div class="metric-name" id="iLbl4">DS TB Ngày (2026)</div>
+            <div class="inset-val mono" id="mReturnRows">--</div>
+            <div class="metric-delta pos mono" id="mReturnPct">TB ngày năm 2026</div>
+          </div>
         </div>
-        <div class="inset-card">
-          <div class="metric-name" id="iLbl2">Tăng trưởng MoM</div>
-          <div class="inset-val mono" id="mActiveRegions">--</div>
-          <div class="metric-delta pos mono" id="mActiveRegionsSub">vs cùng kỳ tháng trước</div>
-        </div>
-        <div class="inset-card">
-          <div class="metric-name" id="iLbl3">DS Ngày gần nhất</div>
-          <div class="inset-val mono" id="mExportRows">--</div>
-          <div class="metric-delta pos mono" id="mExportPct">ngày gần nhất</div>
-        </div>
-        <div class="inset-card">
-          <div class="metric-name" id="iLbl4">DS TB Ngày (2026)</div>
-          <div class="inset-val mono" id="mReturnRows">--</div>
-          <div class="metric-delta pos mono" id="mReturnPct">TB ngày năm 2026</div>
-        </div>
-      </div>
       </div>
     </aside>
 
@@ -225,8 +270,12 @@
 
             <div class="gmf-date-box" id="salesDateRightBox">
               <span class="gmf-label">KỲ:</span>
-              <div class="date-picker-box" id="salesDatePickerBox" title="Lọc theo khoảng Tháng/Năm (Mặc định hiển thị Năm hiện tại)">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="cal-icon"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              <div class="date-picker-box" id="salesDatePickerBox"
+                title="Lọc theo khoảng Tháng/Năm (Mặc định hiển thị Năm hiện tại)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="cal-icon">
+                  <rect x="3" y="4" width="18" height="18" rx="2" />
+                  <path d="M16 2v4M8 2v4M3 10h18" />
+                </svg>
                 <select id="filterMonthFrom" class="date-select" aria-label="Từ tháng"></select>
                 <span class="date-sep">—</span>
                 <select id="filterMonthTo" class="date-select" aria-label="Đến tháng"></select>
@@ -235,18 +284,27 @@
           </div>
 
           <div class="gmf-right-actions">
-            <button type="button" class="btn-clear-global hidden" id="clearGlobalFilterBtn" title="Xóa bộ lọc Category, Subcat 2 &amp; đặt lại Kỳ báo cáo Năm hiện tại">✕ Bỏ lọc</button>
+            <button type="button" class="btn-clear-global hidden" id="clearGlobalFilterBtn"
+              title="Xóa bộ lọc Category, Subcat 2 &amp; đặt lại Kỳ báo cáo Năm hiện tại">✕ Bỏ lọc</button>
 
             <div class="update-split-btn">
-              <button type="button" class="btn-update-data" id="autoSyncDataBtn" title="Insert file Form Excel update_data.xlsx để cập nhật trực tiếp lên Web">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <button type="button" class="btn-update-data" id="autoSyncDataBtn"
+                title="Insert file Form Excel update_data.xlsx để cập nhật trực tiếp lên Web">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="17 8 12 3 7 8" />
+                  <line x1="12" y1="3" x2="12" y2="15" />
+                </svg>
                 <span id="autoSyncBtnText">Update Data</span>
               </button>
             </div>
 
-            <div class="theme-switch-group" id="themeSwitchGroup" role="group" aria-label="Chuyển đổi giao diện Dark Mode và Light Mode">
-              <button type="button" class="theme-switch-btn active" data-theme-val="dark" title="Giao diện tối (Dark Mode)">🌙 Dark</button>
-              <button type="button" class="theme-switch-btn" data-theme-val="light" title="Giao diện sáng (Light Mode)">☀️ Light</button>
+            <div class="theme-switch-group" id="themeSwitchGroup" role="group"
+              aria-label="Chuyển đổi giao diện Dark Mode và Light Mode">
+              <button type="button" class="theme-switch-btn active" data-theme-val="dark"
+                title="Giao diện tối (Dark Mode)">🌙 Dark</button>
+              <button type="button" class="theme-switch-btn" data-theme-val="light"
+                title="Giao diện sáng (Light Mode)">☀️ Light</button>
             </div>
           </div>
         </div>
@@ -259,7 +317,8 @@
         <div class="topbar-filters">
           <div class="gmf-subcat-box">
             <label for="globalSubcatSelect" class="gmf-label">SUBCAT 2:</label>
-            <select id="globalSubcatSelect" class="dark-select gmf-subcat-select" title="Lọc toàn bộ các Tab theo Subcat 2 (Code - Name)">
+            <select id="globalSubcatSelect" class="dark-select gmf-subcat-select"
+              title="Lọc toàn bộ các Tab theo Subcat 2 (Code - Name)">
               <option value="">Tất cả Subcat 2 (Code - Name)</option>
             </select>
           </div>
@@ -280,12 +339,9 @@
 
         <div class="inv-top-banner hidden" id="invTopBanner">
           <span class="inv-banner-title" id="invTopBannerTitle">📦 BÁO CÁO TỒN KHO &amp; BAD STOCK</span>
-          <div class="pc-cat-hero-switch hidden" id="pcTopBannerCatSwitch" role="group" aria-label="Chuyển đổi nhóm sản phẩm So Sánh Giá">
-            <button type="button" class="pc-cat-hero-btn active" data-pc-cat="ocgn">💾 OCGN</button>
-            <button type="button" class="pc-cat-hero-btn" data-pc-cat="loa">🔊 LOA</button>
-          </div>
           <span class="badge-blue mono" id="invSnapshotBadge">Snapshot: --</span>
-          <button type="button" class="btn-quick-lookup" id="jumpToLookupBtn" title="Mở công cụ tra cứu nhanh theo SKU hoặc Serial">🔍 Tra cứu SKU / Serial</button>
+          <button type="button" class="btn-quick-lookup" id="jumpToLookupBtn"
+            title="Mở công cụ tra cứu nhanh theo SKU hoặc Serial">🔍 Tra cứu SKU / Serial</button>
         </div>
       </header>
 
@@ -303,7 +359,8 @@
         <div class="panel-block hero-chart-block">
           <div class="panel-header">
             <div class="panel-title-group">
-              <h2 class="panel-title">Sales &amp; Qty theo Report Date <span class="badge-blue" id="heroGranularityTag">THEO THÁNG</span></h2>
+              <h2 class="panel-title">Sales &amp; Qty theo Report Date <span class="badge-blue"
+                  id="heroGranularityTag">THEO THÁNG</span></h2>
               <span class="panel-hint">Click cột tháng hoặc vùng để lọc chéo toàn bộ Dashboard</span>
             </div>
             <div class="panel-controls">
@@ -332,15 +389,23 @@
                 🎯 Báo cáo Doanh số Vs Target &amp; Tỷ trọng (Proport) theo Ngành Hàng
                 <span class="badge-blue mono" id="targetModeBadge">BENCHMARK YTD</span>
               </h2>
-              <span class="panel-hint">So sánh Doanh số Thực đạt với Kế hoạch Target và Tăng trưởng cùng kỳ (Vs LY). Bấm vào từng Ngành Hàng để xổ Pivot chi tiết các Subcat 2 có doanh số.</span>
+              <span class="panel-hint">So sánh Doanh số Thực đạt với Kế hoạch Target và Tăng trưởng cùng kỳ (Vs LY). Bấm
+                vào từng Ngành Hàng để xổ Pivot chi tiết các Subcat 2 có doanh số.</span>
             </div>
             <div class="panel-controls">
-              <button type="button" class="btn-mini" id="targetExpandAllBtn" title="Mở rộng hoặc thu gọn toàn bộ danh sách Subcat 2 có doanh số dưới 3 NH">⊞ Mở rộng Subcat 2</button>
+              <button type="button" class="btn-mini" id="targetExpandAllBtn"
+                title="Mở rộng hoặc thu gọn toàn bộ danh sách Subcat 2 có doanh số dưới 3 NH">⊞ Mở rộng Subcat
+                2</button>
               <div class="seg-tabs" id="targetDataSourceGroup">
-                <button class="seg-btn active" data-val="filtered" title="Tính toán Doanh số thực tế từ Sale_Revenue_Detail theo bộ lọc đang chọn">Thực tế theo Bộ lọc</button>
-                <button class="seg-btn" data-val="benchmark" title="Tính toán Doanh số YTD thực tế toàn hệ thống từ Sale_Revenue_Detail (gộp NH03 vào NH93)">Toàn bộ YTD (Data gốc)</button>
+                <button class="seg-btn active" data-val="filtered"
+                  title="Tính toán Doanh số thực tế từ Sale_Revenue_Detail theo bộ lọc đang chọn">Thực tế theo Bộ
+                  lọc</button>
+                <button class="seg-btn" data-val="benchmark"
+                  title="Tính toán Doanh số YTD thực tế toàn hệ thống từ Sale_Revenue_Detail (gộp NH03 vào NH93)">Toàn
+                  bộ YTD (Data gốc)</button>
               </div>
-              <button class="btn-mini" id="exportTargetCsvBtn" title="Tải bảng Target &amp; Subcat 2 định dạng CSV">CSV</button>
+              <button class="btn-mini" id="exportTargetCsvBtn"
+                title="Tải bảng Target &amp; Subcat 2 định dạng CSV">CSV</button>
               <button class="btn-mini" data-export-chart="targetProgress" title="Tải ảnh biểu đồ PNG">PNG</button>
             </div>
           </div>
@@ -364,7 +429,8 @@
                 </tbody>
               </table>
               <div class="target-table-legend">
-                <span class="legend-note">* Đơn vị: <strong>Triệu VND</strong>. Bấm vào dòng để lọc nhanh Ngành Hàng.</span>
+                <span class="legend-note">* Đơn vị: <strong>Triệu VND</strong>. Bấm vào dòng để lọc nhanh Ngành
+                  Hàng.</span>
               </div>
             </div>
 
@@ -374,15 +440,18 @@
                 <div class="target-kpi-card highlight">
                   <div class="target-kpi-title">Tiến độ Hoàn thành Target Toàn bộ (3 NH)</div>
                   <div class="target-kpi-val mono" id="targetKpiTotalPct">67%</div>
-                  <div class="target-kpi-sub mono" id="targetKpiTotalSub">111,927 / 165,866 Tr VND • Còn thiếu 53,939 Tr</div>
+                  <div class="target-kpi-sub mono" id="targetKpiTotalSub">111,927 / 165,866 Tr VND • Còn thiếu 53,939 Tr
+                  </div>
                   <div class="target-mini-track">
                     <div class="target-mini-fill" id="targetKpiTotalBar" style="width: 67%"></div>
                   </div>
                 </div>
                 <div class="target-kpi-card">
                   <div class="target-kpi-title">Ngành Hàng Trụ Cột (Chiếm 86% Doanh số)</div>
-                  <div class="target-kpi-val mono" style="color: #1D7AFC" id="targetKpiDominantVal">NH11 - Phụ kiện</div>
-                  <div class="target-kpi-sub mono" id="targetKpiDominantSub">95,845 Tr VND • Đạt 72% Target (132,421 Tr)</div>
+                  <div class="target-kpi-val mono" style="color: #1D7AFC" id="targetKpiDominantVal">NH11 - Phụ kiện
+                  </div>
+                  <div class="target-kpi-sub mono" id="targetKpiDominantSub">95,845 Tr VND • Đạt 72% Target (132,421 Tr)
+                  </div>
                   <div class="target-mini-track">
                     <div class="target-mini-fill" style="width: 72%; background: #1D7AFC"></div>
                   </div>
@@ -469,7 +538,8 @@
                 📈 Biểu đồ Line theo Tháng so sánh các Năm
                 <span class="badge-blue mono" id="yearlyCompareYearsBadge">2025 vs 2026</span>
               </h2>
-              <span class="panel-hint">So sánh xu hướng từng tháng (T01 – T12) giữa các năm có dữ liệu (năm chưa có dữ liệu tự động ẩn)</span>
+              <span class="panel-hint">So sánh xu hướng từng tháng (T01 – T12) giữa các năm có dữ liệu (năm chưa có dữ
+                liệu tự động ẩn)</span>
             </div>
             <div class="panel-controls">
               <div class="seg-tabs" id="yearlyCompareMetricGroup">
@@ -518,11 +588,13 @@
                 📅 Xu hướng Bán theo Ngày trong Tháng
                 <span class="badge-blue mono" id="monthlyDailyActiveBadge">--</span>
               </h2>
-              <span class="panel-hint" id="monthlyDailySummaryHint">Chọn tháng để xem chi tiết doanh số &amp; sản lượng chính xác từng ngày trong tháng</span>
+              <span class="panel-hint" id="monthlyDailySummaryHint">Chọn tháng để xem chi tiết doanh số &amp; sản lượng
+                chính xác từng ngày trong tháng</span>
             </div>
             <div class="panel-controls">
               <label for="monthlyDailyMonthSelect" class="gmf-label" style="font-size:11px;">CHỌN THÁNG:</label>
-              <select id="monthlyDailyMonthSelect" class="dark-select" title="Chọn tháng để xem xu hướng bán theo từng ngày">
+              <select id="monthlyDailyMonthSelect" class="dark-select"
+                title="Chọn tháng để xem xu hướng bán theo từng ngày">
               </select>
               <div class="seg-tabs" id="monthlyDailyMetricGroup">
                 <button class="seg-btn active" data-val="sales_qty">Sales + Qty</button>
@@ -544,7 +616,8 @@
           <div class="panel-header">
             <div>
               <h2 class="panel-title">Site Report — Xếp hạng toàn bộ <span id="siteTotalCountLabel">31</span> Sites</h2>
-              <span class="panel-hint">Chuyển đổi biểu đồ Bar / Treemap / Scatter (Sales × Qty) — Click để lọc chéo</span>
+              <span class="panel-hint">Chuyển đổi biểu đồ Bar / Treemap / Scatter (Sales × Qty) — Click để lọc
+                chéo</span>
             </div>
             <div class="panel-controls">
               <div class="seg-tabs" id="siteChartViewGroup">
@@ -599,9 +672,11 @@
         <div class="channel-special-bar">
           <div class="channel-special-info">
             <span class="badge-blue">CHUYÊN ĐỀ LƯU TRỮ</span>
-            <span>Báo cáo riêng theo <strong>Dung lượng • Hãng • Khoảng giá</strong> (Doanh số &amp; Qty) cho <strong>Ổ cứng gắn ngoài</strong> &amp; <strong>Phụ kiện lưu trữ (USB, Thẻ nhớ)</strong></span>
+            <span>Báo cáo riêng theo <strong>Dung lượng • Hãng • Khoảng giá</strong> (Doanh số &amp; Qty) cho <strong>Ổ
+                cứng gắn ngoài</strong> &amp; <strong>Phụ kiện lưu trữ (USB, Thẻ nhớ)</strong></span>
           </div>
-          <button type="button" class="btn-storage-special" id="openStorageReportBtn" title="Mở báo cáo chuyên sâu Dung lượng / Brand / Khoảng giá cho OCGN &amp; PK Lưu trữ">
+          <button type="button" class="btn-storage-special" id="openStorageReportBtn"
+            title="Mở báo cáo chuyên sâu Dung lượng / Brand / Khoảng giá cho OCGN &amp; PK Lưu trữ">
             <span>💾</span>
             <span>Báo cáo Dung lượng / Brand (OCGN &amp; PK Lưu trữ)</span>
             <span class="btn-arrow">↗</span>
@@ -653,7 +728,8 @@
                 <button class="seg-btn" data-val="matrix">Ma trận Region × Month</button>
                 <button class="seg-btn" id="rawTabBtn" data-val="raw">Chi tiết 5,443 giao dịch</button>
               </div>
-              <input type="search" id="tableSearchInput" class="dark-search" placeholder="Tìm Site, Store, Region, SKU..." />
+              <input type="search" id="tableSearchInput" class="dark-search"
+                placeholder="Tìm Site, Store, Region, SKU..." />
               <button class="btn-primary-blue" id="exportTableCsvBtn">⬇ Export CSV</button>
             </div>
           </div>
@@ -676,13 +752,15 @@
         <div class="inv-filter-bar">
           <div class="topbar-filters">
             <span class="local-filter-tag">LỌC RIÊNG KHO:</span>
-            <select id="invFilterStatus" class="dark-select" title="Lọc theo Tình trạng mua hàng (Normal, Market Shortage, Discontinued, EOL)">
+            <select id="invFilterStatus" class="dark-select"
+              title="Lọc theo Tình trạng mua hàng (Normal, Market Shortage, Discontinued, EOL)">
               <option value="">Tất cả Tình trạng mua</option>
             </select>
             <select id="invFilterRange" class="dark-select" title="Lọc theo Range sản phẩm">
               <option value="">Tất cả Range</option>
             </select>
-            <select id="invFilterBadStock" class="dark-select" title="Lọc theo Loại tồn (Thông thường, Bán chậm, Tồn lâu, Tồn xấu, Rất xấu)">
+            <select id="invFilterBadStock" class="dark-select"
+              title="Lọc theo Loại tồn (Thông thường, Bán chậm, Tồn lâu, Tồn xấu, Rất xấu)">
               <option value="">Tất cả Loại tồn</option>
             </select>
             <select id="invFilterSite" class="dark-select" title="Lọc theo Mã Kho / Site Code">
@@ -779,7 +857,8 @@
           <div class="panel-block">
             <div class="panel-header">
               <div class="panel-title-group">
-                <h2 class="panel-title">Phân tích Tuổi Tồn Kho <span class="badge-blue">30 • 60 • 90 • 180 • 365 • &gt;365</span></h2>
+                <h2 class="panel-title">Phân tích Tuổi Tồn Kho <span class="badge-blue">30 • 60 • 90 • 180 • 365 •
+                    &gt;365</span></h2>
                 <span class="panel-hint">Click cột để lọc theo nhóm tuổi tồn</span>
               </div>
               <div class="panel-controls">
@@ -826,7 +905,8 @@
           <div class="panel-block">
             <div class="panel-header">
               <div class="panel-title-group">
-                <h2 class="panel-title">Tồn kho theo Site Code <span class="badge-blue" id="invSiteCountTag">24 KHO</span></h2>
+                <h2 class="panel-title">Tồn kho theo Site Code <span class="badge-blue" id="invSiteCountTag">24
+                    KHO</span></h2>
                 <span class="panel-hint">Click cột kho để lọc chéo toàn bộ báo cáo tồn kho</span>
               </div>
               <div class="panel-controls">
@@ -895,7 +975,8 @@
           <div class="panel-header">
             <div>
               <h2 class="panel-title">Bảng đối soát Tồn kho, Serial, Bad Stock &amp; Tốc độ bán</h2>
-              <span class="panel-hint" id="invTableCountInfo">Click vào bất kỳ SKU hoặc Serial nào để mở Tra cứu 360°</span>
+              <span class="panel-hint" id="invTableCountInfo">Click vào bất kỳ SKU hoặc Serial nào để mở Tra cứu
+                360°</span>
             </div>
             <div class="panel-controls">
               <div class="seg-tabs" id="invTableTabGroup">
@@ -905,7 +986,8 @@
                 <button class="seg-btn" data-val="sites">Theo Kho</button>
                 <button class="seg-btn" id="invMasterTabBtn" data-val="master">Master Product</button>
               </div>
-              <input type="search" id="invTableSearchInput" class="dark-search" placeholder="Tìm SKU, Serial, tên SP, kho, BIN..." />
+              <input type="search" id="invTableSearchInput" class="dark-search"
+                placeholder="Tìm SKU, Serial, tên SP, kho, BIN..." />
               <button class="btn-primary-blue" id="exportInvCsvBtn">⬇ Export CSV</button>
             </div>
           </div>
@@ -932,8 +1014,13 @@
           </div>
 
           <div class="lookup-search-wrap">
-            <svg class="lookup-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.35-4.35"/></svg>
-            <input type="search" id="lookupSearchInput" class="lookup-search-input" placeholder="Nhập mã SKU (vd: 19020206), số Serial (vd: 19020206AE00052, NH311026-1020) hoặc tên sản phẩm (vd: HT03XL, WDX0R)..." autocomplete="off" />
+            <svg class="lookup-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M20 20l-4.35-4.35" />
+            </svg>
+            <input type="search" id="lookupSearchInput" class="lookup-search-input"
+              placeholder="Nhập mã SKU (vd: 19020206), số Serial (vd: 19020206AE00052, NH311026-1020) hoặc tên sản phẩm (vd: HT03XL, WDX0R)..."
+              autocomplete="off" />
             <button type="button" class="btn-primary-blue" id="lookupSearchBtn">Tra cứu</button>
           </div>
 
@@ -946,7 +1033,9 @@
         <!-- EMPTY PROMPT STATE -->
         <div class="panel-block lookup-empty" id="lookupEmptyState">
           <div class="lookup-empty-title">Nhập mã SKU, số Serial hoặc tên linh kiện ở khung trên để xem hồ sơ 360°</div>
-          <div class="lookup-empty-sub">Hoặc bấm vào một mã gợi ý nhanh phía trên để xem đầy đủ: Tình trạng mua hàng, Range, Giá niêm yết &amp; Giá vốn, Tồn kho theo từng kho/BIN, Tốc độ bán 7D/30D/90D/180D toàn hệ thống &amp; từng Chi nhánh, Tuổi tồn và Danh sách Serial / Bad Stock.</div>
+          <div class="lookup-empty-sub">Hoặc bấm vào một mã gợi ý nhanh phía trên để xem đầy đủ: Tình trạng mua hàng,
+            Range, Giá niêm yết &amp; Giá vốn, Tồn kho theo từng kho/BIN, Tốc độ bán 7D/30D/90D/180D toàn hệ thống &amp;
+            từng Chi nhánh, Tuổi tồn và Danh sách Serial / Bad Stock.</div>
         </div>
 
         <!-- 360° RESULT CONTAINER -->
@@ -955,7 +1044,8 @@
           <div class="panel-block serial-spotlight hidden" id="lookupSerialCard">
             <div class="panel-header">
               <div class="panel-title-group">
-                <h3 class="panel-title">🏷️ Thông tin chi tiết Serial Number: <span class="mono" id="lkSnCode">--</span></h3>
+                <h3 class="panel-title">🏷️ Thông tin chi tiết Serial Number: <span class="mono" id="lkSnCode">--</span>
+                </h3>
                 <span class="inv-badge" id="lkSnBadCompBadge">--</span>
                 <span class="inv-badge" id="lkSnBadSiteBadge">--</span>
               </div>
@@ -1071,10 +1161,12 @@
             <div class="panel-header">
               <div class="panel-title-group">
                 <h3 class="panel-title">Chi tiết theo Site <span class="badge-blue">PIVOT SITE → SERIAL</span></h3>
-                <span class="panel-hint" id="lkBinListInfo">Click vào từng dòng Site để xổ Pivot ra danh sách Serial đang tồn trong Site</span>
+                <span class="panel-hint" id="lkBinListInfo">Click vào từng dòng Site để xổ Pivot ra danh sách Serial
+                  đang tồn trong Site</span>
               </div>
               <div class="panel-controls">
-                <button type="button" class="btn-mini" id="lkSiteExpandAllBtn" title="Mở rộng hoặc thu gọn toàn bộ Site trong trang hiện tại">⊞ Mở rộng trang</button>
+                <button type="button" class="btn-mini" id="lkSiteExpandAllBtn"
+                  title="Mở rộng hoặc thu gọn toàn bộ Site trong trang hiện tại">⊞ Mở rộng trang</button>
                 <div class="pagination" id="lkBinPagination"></div>
               </div>
             </div>
@@ -1108,7 +1200,8 @@
         <div class="inv-filter-bar">
           <div class="topbar-filters">
             <span class="local-filter-tag">LỌC RIÊNG BAD STOCK:</span>
-            <select id="bsFilterBadType" class="dark-select" title="Lọc theo Loại tồn (Mặc định: Tồn xấu & Tồn rất xấu)">
+            <select id="bsFilterBadType" class="dark-select"
+              title="Lọc theo Loại tồn (Mặc định: Tồn xấu & Tồn rất xấu)">
               <option value="">Tồn xấu &amp; Tồn rất xấu (Mặc định)</option>
             </select>
             <select id="bsFilterSite" class="dark-select" title="Lọc theo Mã Kho / Site Code">
@@ -1172,12 +1265,16 @@
         <div class="panel-block">
           <div class="panel-header">
             <div class="panel-title-group">
-              <h2 class="panel-title">Danh sách SKU Tồn Xấu / Tồn Rất Xấu <span class="badge-blue" id="bsScopeBadge">THEO CÔNG TY</span></h2>
-              <span class="panel-hint" id="bsTableCountInfo">Click vào từng dòng SKU để xổ ra bảng Pivot chi tiết các Serial, Site, Tuổi Site, Ngày nhập Site và Sức bán theo Site (7D / 30D / 90D / 180D)</span>
+              <h2 class="panel-title">Danh sách SKU Tồn Xấu / Tồn Rất Xấu <span class="badge-blue"
+                  id="bsScopeBadge">THEO CÔNG TY</span></h2>
+              <span class="panel-hint" id="bsTableCountInfo">Click vào từng dòng SKU để xổ ra bảng Pivot chi tiết các
+                Serial, Site, Tuổi Site, Ngày nhập Site và Sức bán theo Site (7D / 30D / 90D / 180D)</span>
             </div>
             <div class="panel-controls">
-              <button type="button" class="btn-mini" id="bsExpandAllBtn" title="Mở rộng hoặc thu gọn toàn bộ SKU trong trang hiện tại">⊞ Mở rộng trang</button>
-              <input type="search" id="bsSearchInput" class="dark-search" placeholder="Tìm SKU, Tên SP, Serial, Site, Brand..." />
+              <button type="button" class="btn-mini" id="bsExpandAllBtn"
+                title="Mở rộng hoặc thu gọn toàn bộ SKU trong trang hiện tại">⊞ Mở rộng trang</button>
+              <input type="search" id="bsSearchInput" class="dark-search"
+                placeholder="Tìm SKU, Tên SP, Serial, Site, Brand..." />
               <div class="pagination" id="bsTablePagination"></div>
               <button type="button" class="btn-primary-blue" id="bsExportCsvBtn">⬇ Export CSV</button>
             </div>
@@ -1192,340 +1289,13 @@
         </div>
       </section>
 
-      <!-- ================================================================
-           VIEW 10: MULTI-COMPETITOR PRICE COMPARE (PHONG VŨ vs TGDD • CELLPHONES • FPT • HACOM)
-           ================================================================ -->
-      <section class="view-pane" id="view-pricecompare">
-        <!-- LOCAL FILTER BAR -->
-        <div class="inv-filter-bar">
-          <div class="topbar-filters">
-            <div class="pc-cat-hero-switch" id="pcCatSwitchGroup" title="Chuyển đổi giữa So Sánh Giá OCGN (Ổ cứng gắn ngoài) và LOA (7 thương hiệu)">
-              <button type="button" class="pc-cat-hero-btn active" data-pc-cat="ocgn">💾 OCGN</button>
-              <button type="button" class="pc-cat-hero-btn" data-pc-cat="loa">🔊 LOA</button>
-            </div>
-            <div class="seg-tabs" id="pcModeTabs" title="Chế độ xem Ma trận so sánh ngang hoặc Danh sách SP đối thủ chưa có tại PV">
-              <button type="button" class="seg-btn active" data-val="matrix">⚖️ Ma trận Đối thủ</button>
-              <button type="button" class="seg-btn" data-val="unmatched">🔍 SP Đối thủ chưa khớp PV</button>
-            </div>
-            <div class="seg-tabs pc-logo-filter-tabs" id="pcCompTabs" title="Lọc theo Website đối thủ">
-              <button type="button" class="seg-btn active" data-val="all">Tất cả Đối thủ</button>
-              <button type="button" class="seg-btn" data-val="both">Có ở ≥2 Đối thủ</button>
-              <button type="button" class="seg-btn pc-logo-tab-btn" data-val="tgdd" title="Thế Giới Di Động">
-                <span class="pc-logo-chip is-tgdd"><img src="./logos/tgdd.png" alt="Thế Giới Di Động" /></span>
-              </button>
-              <button type="button" class="seg-btn pc-logo-tab-btn" data-val="cps" title="CellphoneS">
-                <span class="pc-logo-chip is-cps"><img src="./logos/cps.png" alt="CellphoneS" /></span>
-              </button>
-              <button type="button" class="seg-btn pc-logo-tab-btn" data-val="fpt" title="FPT Shop">
-                <span class="pc-logo-chip is-fpt"><img src="./logos/fpt.png" alt="FPT Shop" /></span>
-              </button>
-              <button type="button" class="seg-btn pc-logo-tab-btn" data-val="hacom" title="Hacom">
-                <span class="pc-logo-chip is-hacom"><img src="./logos/hacom.png" alt="Hacom" /></span>
-              </button>
-            </div>
-            <div class="seg-tabs" id="pcStatusTabs" title="Lọc theo vị thế giá Phong Vũ">
-              <button type="button" class="seg-btn active" data-val="all">Tất cả vị thế</button>
-              <button type="button" class="seg-btn" data-val="pv_higher">⚠️ PV Cao hơn</button>
-              <button type="button" class="seg-btn" data-val="pv_win">✅ PV Rẻ / Bằng</button>
-            </div>
-            <select id="pcFilterBrand" class="dark-select" title="Lọc theo Thương hiệu (Brand)">
-              <option value="">Tất cả Brand</option>
-            </select>
-            <select id="pcFilterType" class="dark-select" title="Lọc theo loại ổ (SSD / HDD)">
-              <option value="">SSD / HDD</option>
-              <option value="SSD">SSD</option>
-              <option value="HDD">HDD</option>
-            </select>
-            <select id="pcFilterCap" class="dark-select" title="Lọc theo Dung lượng">
-              <option value="">Dung lượng</option>
-            </select>
-            <button type="button" class="btn-reset-mini" id="pcResetBtn">↺ Reset</button>
-            <button type="button" class="btn-scan-price" id="pcOpenScanModalBtn" title="Admin cập nhật thay đổi giá từ các Agent &amp; Form Excel so_sanh_gia.xlsx">🛠️ Admin Cập nhật thay đổi giá</button>
-          </div>
-        </div>
-
-        <!-- INSIGHT & SOURCE STRIP -->
-        <div class="chips-strip">
-          <div class="chips-list" id="pcActiveChips"></div>
-          <div class="insight-inline" id="pcInsightText">Đang tải dữ liệu so sánh giá đa đối thủ...</div>
-        </div>
-
-        <!-- PRICE CHANGE NOTIFICATION & TIME WINDOW BETWEEN 2 UPDATES BANNER -->
-        <div class="panel-block pc-change-alert-panel" id="pcChangeAlertPanel">
-          <div class="pc-change-head">
-            <div class="pc-change-title-group">
-              <span class="pc-change-pill">🔔 THÔNG BÁO GIÁ THAY ĐỔI TỪ AGENT</span>
-              <span class="pc-change-window mono" id="pcUpdateWindowBadge">Khung thời gian giữa 2 lần cập nhật: --</span>
-            </div>
-            <div class="pc-change-actions">
-              <span class="pc-change-count mono" id="pcChangeCountBadge">0 biến động</span>
-              <a href="./data/so_sanh_gia.xlsx" download="so_sanh_gia.xlsx" class="btn-mini" title="Tải Form Excel so_sanh_gia.xlsx do Wall•E nén giá từ 4 Trinh sát">📥 Form Excel so_sanh_gia.xlsx</a>
-              <button type="button" class="btn-mini" id="pcToggleChangesBtn">Thu gọn / Mở rộng</button>
-            </div>
-          </div>
-          <div class="pc-change-body" id="pcChangeAlertBody">
-            <div class="table-wrap pc-change-table-wrap">
-              <table class="dark-table pc-change-table">
-                <thead>
-                  <tr>
-                    <th>Khung thời gian cập nhật</th>
-                    <th>Trinh sát báo cáo → Wall•E</th>
-                    <th>Đối thủ</th>
-                    <th>Biến động</th>
-                    <th>SKU PV &amp; Sản phẩm</th>
-                    <th class="num">Giá kỳ trước</th>
-                    <th class="num">Giá kỳ này</th>
-                    <th class="num">Thay đổi (VND / %)</th>
-                    <th class="num">Giá PV hiện tại</th>
-                  </tr>
-                </thead>
-                <tbody id="pcChangeTableBody"></tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-
-        <!-- 3 SOURCE DATA TELEMETRY BOXES (PV SKU COUNT • TGDD COUNT • CELLPHONES COUNT) -->
-        <div class="pc-source-grid" id="pcSourceCardsGrid">
-          <div class="pc-source-card is-pv">
-            <div class="pc-src-head">
-              <span class="pc-src-badge is-pv">PHONG VŨ</span>
-              <span class="pc-src-cat mono">NH11-01-07 • OCGN</span>
-            </div>
-            <div class="pc-src-val mono" id="pcSrcPvCount">-- SKU</div>
-            <div class="pc-src-sub" id="pcSrcPvSub">Đang tải dữ liệu SKU Phong Vũ...</div>
-          </div>
-          <div class="pc-source-card is-tgdd">
-            <div class="pc-src-head">
-              <span class="pc-src-badge is-tgdd">THẾ GIỚI DI ĐỘNG</span>
-              <a href="https://www.thegioididong.com/o-cung-di-dong" target="_blank" rel="noopener noreferrer" class="pc-src-link">thegioididong.com ↗</a>
-            </div>
-            <div class="pc-src-val mono" id="pcSrcTgddCount">-- SKU</div>
-            <div class="pc-src-sub" id="pcSrcTgddSub">Số SKU quét được tại TGDD</div>
-          </div>
-          <div class="pc-source-card is-cps">
-            <div class="pc-src-head">
-              <span class="pc-src-badge is-cps">CELLPHONES</span>
-              <a href="https://cellphones.com.vn/phu-kien/o-cung-di-dong.html" target="_blank" rel="noopener noreferrer" class="pc-src-link">cellphones.com.vn ↗</a>
-            </div>
-            <div class="pc-src-val mono" id="pcSrcCpsCount">-- SKU</div>
-            <div class="pc-src-sub" id="pcSrcCpsSub">Số SKU quét được tại CellphoneS</div>
-          </div>
-          <div class="pc-source-card is-fpt">
-            <div class="pc-src-head">
-              <span class="pc-src-badge is-fpt">FPT SHOP</span>
-              <a href="https://fptshop.com.vn/phu-kien/o-cung-di-dong" target="_blank" rel="noopener noreferrer" class="pc-src-link">fptshop.com.vn ↗</a>
-            </div>
-            <div class="pc-src-val mono" id="pcSrcFptCount">-- SKU</div>
-            <div class="pc-src-sub" id="pcSrcFptSub">Số SKU quét được tại FPT Shop</div>
-          </div>
-          <div class="pc-source-card is-hacom">
-            <div class="pc-src-head">
-              <span class="pc-src-badge is-hacom">HACOM</span>
-              <a href="https://hacom.vn/o-cung-di-dong" target="_blank" rel="noopener noreferrer" class="pc-src-link">hacom.vn ↗</a>
-            </div>
-            <div class="pc-src-val mono" id="pcSrcHacomCount">-- SKU</div>
-            <div class="pc-src-sub" id="pcSrcHacomSub">Số SKU quét được tại Hacom</div>
-          </div>
-        </div>
-
-        <!-- 4 SUMMARY KPI CARDS -->
-        <div class="bs-kpi-grid">
-          <div class="inv-kpi-card accent-blue">
-            <div class="inv-kpi-lbl">SKU Phong Vũ Khớp Đối Thủ</div>
-            <div class="inv-kpi-val mono" id="pcKpiTotal">--</div>
-            <div class="inv-kpi-sub mono" id="pcKpiTotalSub">Đang tải nguồn đối thủ...</div>
-          </div>
-          <div class="inv-kpi-card accent-crimson">
-            <div class="inv-kpi-lbl">PV Cao Hơn Giá Thấp Nhất TT</div>
-            <div class="inv-kpi-val mono" id="pcKpiHigher">--</div>
-            <div class="inv-kpi-sub mono neg" id="pcKpiHigherSub">Chênh lệch TB: --</div>
-          </div>
-          <div class="inv-kpi-card accent-emerald">
-            <div class="inv-kpi-lbl">PV Rẻ Nhất / Bằng Thị Trường</div>
-            <div class="inv-kpi-val mono" id="pcKpiCheaper">--</div>
-            <div class="inv-kpi-sub mono pos" id="pcKpiCheaperSub">-- rẻ hơn • -- bằng giá</div>
-          </div>
-          <div class="inv-kpi-card accent-cyan">
-            <div class="inv-kpi-lbl">Đối Chiếu Nhanh Từng Website</div>
-            <div class="inv-kpi-val mono" id="pcKpiOnlyTgdd">--</div>
-            <div class="inv-kpi-sub mono" id="pcKpiOnlyTgddSub">--</div>
-          </div>
-        </div>
-
-        <!-- MAIN MULTI-COMPETITOR COMPARISON TABLE -->
-        <div class="panel-block">
-          <div class="panel-header">
-            <div class="panel-title-group">
-              <h2 class="panel-title" id="pcTableTitle">Ma trận So Sánh Giá — Phong Vũ vs Thế Giới Di Động &amp; CellphoneS <span class="badge-blue">NH11-01-07 Ổ CỨNG GẮN NGOÀI</span></h2>
-              <span class="panel-hint" id="pcTableCountInfo">Mỗi dòng là 1 SKU Phong Vũ so sánh ngang giá bán thực tế với từng Website đối thủ • Click mã SKU để xem hồ sơ 360°</span>
-            </div>
-            <div class="panel-controls">
-              <label class="pill-toggle pc-has-stock-toggle" id="pcHasStockToggleLabel" title="Tích chọn để chỉ hiển thị các SKU đang Có Tồn Phong Vũ (Tồn kho PV > 0)">
-                <input type="checkbox" id="pcHasPvStockCheckbox" />
-                <span>📦 Có Tồn Phong Vũ</span>
-              </label>
-              <input type="search" id="pcSearchInput" class="dark-search" placeholder="Tìm tên SP, SKU PV, Brand, Dung lượng..." />
-              <button type="button" class="btn-primary-blue" id="pcExportCsvBtn">⬇ Export CSV</button>
-            </div>
-          </div>
-
-          <div class="table-wrap pc-table-wrap">
-            <table class="dark-table pc-compare-table">
-              <thead id="pcTableHead"></thead>
-              <tbody id="pcTableBody"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- ================================================================
-           VIEW 11: PHỤ KIỆN KẾT NỐI (NH11-01-04) — IN-STOCK TECHNICAL SPECS &
-                    SUPPLIER NEW PRODUCT OFFER EVALUATOR
-           ================================================================ -->
-      <section class="view-pane" id="view-pkknspecs">
-        <!-- TOP ACTION & FILTER BAR -->
-        <div class="inv-filter-bar pkkn-top-filter-bar">
-          <div class="topbar-filters">
-            <span class="local-filter-tag">🔌 NH11-01-04 • PHỤ KIỆN KẾT NỐI:</span>
-            <select id="pkknFilterStockMode" class="dark-select" title="Chuyển đổi giữa: Chỉ xem mã Có tồn kho (>0), Toàn bộ mã Master Product (cả hết tồn), hoặc Chỉ mã Hết tồn kho (=0)">
-              <option value="in_stock">📦 Đang có tồn kho (116 SKU)</option>
-              <option value="all">🗂️ Toàn bộ Master (641 SKU — Cả hết tồn)</option>
-              <option value="out_of_stock">⚠️ Đã có mã PV nhưng Hết tồn (525 SKU)</option>
-            </select>
-            <select id="pkknFilterGroup" class="dark-select" title="Lọc theo Nhóm sản phẩm (Bộ chia/Hub, Cáp HDMI, Cáp DP, Bộ chuyển LAN...)">
-              <option value="">Tất cả Nhóm SP</option>
-            </select>
-            <select id="pkknFilterBrand" class="dark-select" title="Lọc theo Thương hiệu (Ugreen, Baseus, Orico, TP-Link...)">
-              <option value="">Tất cả Thương hiệu</option>
-            </select>
-            <select id="pkknFilterInputPort" class="dark-select" title="Lọc theo Cổng Đầu vào (Input Port)">
-              <option value="">Tất cả Cổng Đầu vào</option>
-            </select>
-            <select id="pkknFilterResolution" class="dark-select" title="Lọc theo Độ phân giải / Chuẩn (8K, 4K@60Hz, 4K@30Hz, 1080P...)">
-              <option value="">Tất cả Độ phân giải</option>
-            </select>
-            <button type="button" class="btn-reset-mini" id="pkknResetFilterBtn" title="Xóa bộ lọc bảng thông số">↺ Reset</button>
-            <button type="button" class="btn-pkkn-refresh" id="pkknRefreshStockBtn" title="Quét kiểm tra mã có tồn kho mới của Subcat Phụ kiện kết nối và Deepsearch cập nhật vào bảng thông số">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
-              <span id="pkknRefreshBtnText">🔄 Refresh (Quét mã có tồn kho mới)</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- CHIPS & STATUS INSIGHT STRIP -->
-        <div class="chips-strip">
-          <div class="chips-list" id="pkknActiveChips"></div>
-          <div class="insight-inline" id="pkknInsightText">Đang tải bảng thông số kỹ thuật Phụ kiện kết nối...</div>
-        </div>
-
-        <!-- 4 SUMMARY KPI CARDS -->
-        <div class="bs-kpi-grid">
-          <div class="inv-kpi-card accent-cyan">
-            <div class="inv-kpi-lbl">Tổng SKU Có Tồn Kho (PK Kết Nối)</div>
-            <div class="inv-kpi-val mono" id="pkknKpiSkuCount">-- SKU</div>
-            <div class="inv-kpi-sub mono" id="pkknKpiSkuSub">-- nhóm • -- thương hiệu</div>
-          </div>
-          <div class="inv-kpi-card accent-blue">
-            <div class="inv-kpi-lbl">Tổng Tồn Kho &amp; Giá Trị Tồn</div>
-            <div class="inv-kpi-val mono" id="pkknKpiInvQty">-- sp</div>
-            <div class="inv-kpi-sub mono" id="pkknKpiInvVal">Giá trị: --</div>
-          </div>
-          <div class="inv-kpi-card accent-emerald">
-            <div class="inv-kpi-lbl">Biên Lợi Nhuận Gộp TB (GM% / Markup)</div>
-            <div class="inv-kpi-val mono" id="pkknKpiAvgGm">--%</div>
-            <div class="inv-kpi-sub mono pos" id="pkknKpiAvgGmSub">Giá nhập TB: -- → Giá bán TB: --</div>
-          </div>
-          <div class="inv-kpi-card accent-amber">
-            <div class="inv-kpi-lbl">Sức Bán 30 Ngày &amp; 90 Ngày</div>
-            <div class="inv-kpi-val mono" id="pkknKpiSales30d">-- sp / 30D</div>
-            <div class="inv-kpi-sub mono" id="pkknKpiSales90d">90D: -- sp • Stock Days TB: -- ngày</div>
-          </div>
-        </div>
-
-        <!-- ================================================================
-             SUPPLIER NEW PRODUCT OFFER EVALUATOR (ĐÁNH GIÁ SP MỚI NCC CHÀO HÀNG)
-             ================================================================ -->
-        <div class="panel-block pkkn-eval-panel" id="pkknSupplierEvalPanel">
-          <div class="panel-header">
-            <div class="panel-title-group">
-              <h2 class="panel-title">
-                🧪 Công cụ So Sánh &amp; Đánh Giá Sản Phẩm Mới Nhà Cung Cấp (NCC) Chào Hàng
-                <span class="badge-blue">BUYER DECISION ASSISTANT</span>
-              </h2>
-              <span class="panel-hint">Nhập Tên sản phẩm mới, Thông số kỹ thuật NCC, Giá nhập &amp; Giá bán dự kiến để đối chiếu tự động với các SKU Phong Vũ đang kinh doanh cùng phân khúc kỹ thuật</span>
-            </div>
-            <div class="panel-controls">
-              <button type="button" class="btn-mini" id="pkknFillSampleHubBtn" title="Điền mẫu thử Hub USB-C 6 in 1">Mẫu thử: Hub 6-in-1</button>
-              <button type="button" class="btn-mini" id="pkknFillSampleCableBtn" title="Điền mẫu thử Cáp HDMI 2.1 8K 2m">Mẫu thử: Cáp HDMI 2.1 8K</button>
-              <button type="button" class="btn-mini" id="pkknClearEvalBtn" title="Xóa thông tin sản phẩm NCC đang nhập">✕ Xóa form</button>
-            </div>
-          </div>
-
-          <!-- 4 REQUIRED INPUT BOXES FROM USER REQUEST -->
-          <div class="pkkn-eval-form-grid">
-            <div class="pkkn-field-box pkkn-field-name">
-              <label for="pkknNewProdName" class="pkkn-field-label">1. Tên Sản phẩm mới (NCC chào hàng) <span class="req-star">*</span></label>
-              <input type="text" id="pkknNewProdName" class="dark-search pkkn-input" placeholder="VD: Bộ chia Hub USB-C 6 in 1 sang HDMI 4K@60Hz + LAN Gigabit + PD 100W + 3xUSB 3.0..." autocomplete="off" />
-            </div>
-
-            <div class="pkkn-field-box pkkn-field-specs">
-              <label for="pkknNewProdSpecs" class="pkkn-field-label">2. Thông số kỹ thuật NCC <span class="req-star">*</span></label>
-              <input type="text" id="pkknNewProdSpecs" class="dark-search pkkn-input" placeholder="VD: Input USB-C, Output HDMI 4K@60Hz, RJ45 1000Mbps, USB 3.0 5Gbps, Sạc PD 100W, Vỏ nhôm, Dài 15cm, BH 18 tháng..." autocomplete="off" />
-            </div>
-
-            <div class="pkkn-field-box pkkn-field-cost">
-              <label for="pkknNewProdCost" class="pkkn-field-label">3. Giá nhập NCC chào (VND) <span class="req-star">*</span></label>
-              <input type="text" id="pkknNewProdCost" class="dark-search pkkn-input mono" inputmode="numeric" placeholder="VD: 310,000" autocomplete="off" />
-            </div>
-
-            <div class="pkkn-field-box pkkn-field-sell">
-              <label for="pkknNewProdSell" class="pkkn-field-label">4. Giá bán dự kiến tại PV (VND) <span class="req-star">*</span></label>
-              <div class="pkkn-sell-action-row">
-                <input type="text" id="pkknNewProdSell" class="dark-search pkkn-input mono" inputmode="numeric" placeholder="VD: 490,000" autocomplete="off" />
-                <button type="button" class="btn-primary-blue pkkn-eval-submit-btn" id="pkknRunEvalBtn">⚡ Phân tích &amp; Đánh giá</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- EVALUATION VERDICT & SIDE-BY-SIDE COMPARISON RESULT -->
-          <div class="pkkn-eval-result hidden" id="pkknEvalResultBox"></div>
-        </div>
-
-        <!-- ================================================================
-             DEEPSEARCH TECHNICAL SPECIFICATION TABLE (ALL IN-STOCK SKUS)
-             ================================================================ -->
-        <div class="panel-block">
-          <div class="panel-header">
-            <div class="panel-title-group">
-              <h2 class="panel-title">
-                📋 Bảng Thông Số Kỹ Thuật, Giá Nhập &amp; Giá Bán — Subcat Phụ Kiện Kết Nối (Có Tồn Kho)
-                <span class="badge-blue mono" id="pkknTableBadge">116 SKU</span>
-              </h2>
-              <span class="panel-hint" id="pkknTableHint">Dữ liệu thông số được Deepsearch từ PhongVu.vn &amp; chuẩn hóa theo Nhóm SP, Đầu vào, Đầu ra, Độ phân giải, Tốc độ/PD, Chiều dài • Click nút "So với SP này" trên dòng bất kỳ để nạp nhanh vào bộ so sánh NCC</span>
-            </div>
-            <div class="panel-controls">
-              <input type="search" id="pkknSearchInput" class="dark-search" placeholder="Tìm SKU, Tên SP, Model (15495, 80401...), Cổng, 4K/8K, 100W..." />
-              <button type="button" class="btn-primary-blue" id="pkknExportCsvBtn">⬇ Export CSV Thông Số</button>
-            </div>
-          </div>
-
-          <div class="table-wrap pc-table-wrap">
-            <table class="dark-table pkkn-spec-table">
-              <thead id="pkknTableHead"></thead>
-              <tbody id="pkknTableBody"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
       <!-- VERSION / FOOTER LINE (MATCHING BOTTOM-RIGHT "Version 10.4.3") -->
       <footer class="canvas-footer">
         <div class="footer-left">
           <span class="source-pill" id="dataSourcePill">REPO BASELINE</span>
           <span id="footerSource">Source: Sale_Revenue_Detail.xlsx • Zero-PII ETL</span>
         </div>
-        <span class="mono" id="footerVersion">CYBERPULSE BI v2.1 • Live Cloud Update</span>
+        <span class="mono" id="footerVersion">Web_report v2.2 • Shared Data + Netlify update_data.xlsx</span>
       </footer>
     </main>
   </div>
@@ -1533,7 +1303,8 @@
   <!-- ======================================================================
        UPDATE DATA MODAL (SIMPLE INSERT FILE DIALOG)
        ====================================================================== -->
-  <div class="modal-backdrop" id="updateDataModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="updateModalTitle">
+  <div class="modal-backdrop" id="updateDataModal" aria-hidden="true" role="dialog" aria-modal="true"
+    aria-labelledby="updateModalTitle">
     <div class="modal-dialog" style="max-width:460px">
       <div class="modal-header">
         <div>
@@ -1545,7 +1316,8 @@
       <div class="modal-body" style="padding:18px 20px;display:flex;flex-direction:column;gap:12px">
         <input type="file" id="updateDataFileInput" accept=".xlsx,.xls" class="hidden" />
 
-        <button type="button" class="btn-publish-live" id="insertUpdateExcelBtn" style="width:100%;justify-content:center;padding:12px 16px;font-size:13.5px">
+        <button type="button" class="btn-publish-live" id="insertUpdateExcelBtn"
+          style="width:100%;justify-content:center;padding:12px 16px;font-size:13.5px">
           <span>📂 Insert File <code>update_data.xlsx</code></span>
         </button>
 
@@ -1555,7 +1327,8 @@
         <!-- Optional Passcode Row (auto-shown only if UPDATE_DATA_KEY is configured in Netlify) -->
         <div class="passcode-row hidden" id="passcodeRow">
           <label for="updatePasscodeInput" class="passcode-label">🔒 Mã bảo vệ (UPDATE_DATA_KEY):</label>
-          <input type="password" id="updatePasscodeInput" class="dark-search passcode-input" placeholder="Nhập mã bảo vệ..." autocomplete="off" />
+          <input type="password" id="updatePasscodeInput" class="dark-search passcode-input"
+            placeholder="Nhập mã bảo vệ..." autocomplete="off" />
         </div>
       </div>
     </div>
@@ -1564,19 +1337,23 @@
   <!-- ================================================================
        MODAL: BÁO CÁO DUNG LƯỢNG / BRAND / KHOẢNG GIÁ (OCGN & PK LƯU TRỮ)
        ================================================================ -->
-  <div class="modal-backdrop" id="storageReportModal" role="dialog" aria-modal="true" aria-labelledby="storageModalTitle">
+  <div class="modal-backdrop" id="storageReportModal" role="dialog" aria-modal="true"
+    aria-labelledby="storageModalTitle">
     <div class="modal-dialog storage-modal-dialog">
       <div class="modal-header storage-modal-header">
         <div>
-          <h3 class="modal-title" id="storageModalTitle">💾 Báo cáo Dung lượng / Brand / Khoảng giá — OCGN &amp; PK Lưu trữ</h3>
-          <p class="modal-subtitle" id="storageModalSub">Áp dụng cho Ổ cứng gắn ngoài (SSD, HDD) và Phụ kiện lưu trữ (USB, Thẻ nhớ) • Click từng cột để lọc chéo</p>
+          <h3 class="modal-title" id="storageModalTitle">💾 Báo cáo Dung lượng / Brand / Khoảng giá — OCGN &amp; PK Lưu
+            trữ</h3>
+          <p class="modal-subtitle" id="storageModalSub">Áp dụng cho Ổ cứng gắn ngoài (SSD, HDD) và Phụ kiện lưu trữ
+            (USB, Thẻ nhớ) • Click từng cột để lọc chéo</p>
         </div>
         <div class="storage-header-actions">
           <div class="seg-tabs" id="storageMetricTabs">
             <button type="button" class="seg-btn active" data-val="sales">Doanh số (VND)</button>
             <button type="button" class="seg-btn" data-val="qty">Số lượng (Qty)</button>
           </div>
-          <button type="button" class="btn-mini" id="storageResetBtn" title="Xóa lọc chéo Dung lượng / Hãng / Khoảng giá">↺ Reset</button>
+          <button type="button" class="btn-mini" id="storageResetBtn"
+            title="Xóa lọc chéo Dung lượng / Hãng / Khoảng giá">↺ Reset</button>
           <button type="button" class="btn-primary-blue" id="storageExportCsvBtn">⬇ Export CSV</button>
           <button type="button" class="modal-close-btn" id="closeStorageReportModal" aria-label="Đóng">×</button>
         </div>
@@ -1625,7 +1402,8 @@
         <div class="panel-block">
           <div class="panel-header">
             <div class="panel-title-group">
-              <h4 class="panel-title">Phân bổ theo Dung lượng (Capacity) <span class="badge-blue" id="stCapMetricBadge">DOANH SỐ</span></h4>
+              <h4 class="panel-title">Phân bổ theo Dung lượng (Capacity) <span class="badge-blue"
+                  id="stCapMetricBadge">DOANH SỐ</span></h4>
               <span class="panel-hint">Click cột dung lượng để lọc chéo Hãng &amp; Khoảng giá</span>
             </div>
             <button type="button" class="btn-mini" data-export-chart="storageCap">PNG</button>
@@ -1638,7 +1416,8 @@
           <div class="panel-block">
             <div class="panel-header">
               <div class="panel-title-group">
-                <h4 class="panel-title">Phân bổ theo Hãng (Brand) <span class="badge-blue" id="stBrandMetricBadge">DOANH SỐ</span></h4>
+                <h4 class="panel-title">Phân bổ theo Hãng (Brand) <span class="badge-blue" id="stBrandMetricBadge">DOANH
+                    SỐ</span></h4>
                 <span class="panel-hint">Top 12 hãng — Click để lọc chéo</span>
               </div>
               <div class="panel-controls">
@@ -1668,8 +1447,10 @@
         <div class="panel-block">
           <div class="panel-header">
             <div class="panel-title-group">
-              <h4 class="panel-title">Ma trận Dung lượng × Hãng <span class="badge-blue" id="stTableMetricBadge">DOANH SỐ</span></h4>
-              <span class="panel-hint" id="storageTableInfo">Cột: Dung lượng • Hàng: Brand • Tỷ trọng % nhỏ bên cạnh số liệu</span>
+              <h4 class="panel-title">Ma trận Dung lượng × Hãng <span class="badge-blue" id="stTableMetricBadge">DOANH
+                  SỐ</span></h4>
+              <span class="panel-hint" id="storageTableInfo">Cột: Dung lượng • Hàng: Brand • Tỷ trọng % nhỏ bên cạnh số
+                liệu</span>
             </div>
             <div class="panel-controls">
               <div class="seg-tabs" id="storageTableMetricTabs">
@@ -1696,31 +1477,8 @@
     </div>
   </div>
 
-  <!-- ================================================================
-       MODAL: ADMIN CẬP NHẬT THAY ĐỔI GIÁ (SIMPLE INSERT FILE SO_SANH_GIA.XLSX)
-       ================================================================ -->
-  <div class="modal-backdrop" id="pcScanModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="pcScanModalTitle">
-    <div class="modal-dialog" style="max-width:460px">
-      <div class="modal-header">
-        <div>
-          <h3 class="modal-title" id="pcScanModalTitle">🛠️ Admin Cập Nhật Thay Đổi Giá</h3>
-        </div>
-        <button type="button" class="modal-close-btn" id="pcCloseScanModalBtn" aria-label="Đóng">×</button>
-      </div>
-      <div class="modal-body" style="padding:18px 20px;display:flex;flex-direction:column;gap:12px">
-        <div class="pc-scan-last-bar" id="pcScanLastTimeInfo" style="margin-bottom:0">Khung thời gian giữa 2 lần cập nhật: --</div>
-
-        <input type="file" id="pcExcelFileInput" accept=".xlsx,.xls" class="hidden" />
-        <button type="button" class="btn-publish-live" id="pcInsertExcelBtn" style="width:100%;justify-content:center;padding:12px 16px;font-size:13.5px">
-          <span>📂 Insert File <code>so_sanh_gia.xlsx</code></span>
-        </button>
-
-        <div class="update-feedback hidden" id="pcScanFeedback"></div>
-      </div>
-    </div>
-  </div>
-
   <!-- TOAST NOTIFICATION -->
   <div class="toast-notice" id="toastNotice" role="status" aria-live="polite"></div>
 </body>
+
 </html>

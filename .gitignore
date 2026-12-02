@@ -1,13 +1,19 @@
+# Independent sub-project repo (https://github.com/VIETPQ1005/Web_checkprice.git)
+Web_checkprice/
+
 # Dependencies & Netlify local state
 node_modules/
 .netlify/
 __pycache__/
 *.pyc
 
-# Raw Excel data & local frozen cache (keep private if pushing to a public repo)
+# Shared raw Excel data, caches & generated upload templates
 data/*.xlsx
 ~$*.xlsx
 data/.sales_frozen_cache.json.gz
+data/.pkkn_specs_cache.json
+data/.pv_backlinks_cache.json
+update data/
 
 # OS & Editor files
 .DS_Store
